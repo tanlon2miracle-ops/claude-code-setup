@@ -1,0 +1,43 @@
+--- a/router_maestro/providers/copilot.py
++++ b/router_maestro/providers/copilot.py
+@@ -37,6 +37,28 @@
+ # (existing imports above)
+
+
++def _sanitize_id(value):
++    """Convert OpenAI Responses API tool call IDs from `fc-XXXX-YYYY` to `fc_XXXXYYYY`.
++
++    The Responses API rejects IDs containing dashes after the `fc_` prefix,
++    but some upstream clients emit `fc-` style. Normalize here.
++    """
++    if isinstance(value, str) and value.startswith("fc-"):
++        return "fc_" + value[3:].replace("-", "")
++    return value
++
++
++def _sanitize_responses_input(value):
++    if isinstance(value, list):
++        return [_sanitize_responses_input(v) for v in value]
++    if isinstance(value, dict):
++        out = {}
++        for k, v in value.items():
++            if k in ("id", "call_id", "tool_call_id"):
++                out[k] = _sanitize_id(v)
++            else:
++                out[k] = _sanitize_responses_input(v)
++        return out
++    return value
++
++
+ class CopilotProvider:
+     # ... (existing class body)
+
+@@ -500,7 +522,7 @@ class CopilotProvider:
+     def _build_responses_payload(self, request: ResponsesRequest) -> dict:
+         payload = {
+             "model": self._resolve_model(request.model),
+-            "input": request.input,
++            "input": _sanitize_responses_input(request.input),
+             "stream": request.stream,
+         }
+         # ... (rest unchanged)

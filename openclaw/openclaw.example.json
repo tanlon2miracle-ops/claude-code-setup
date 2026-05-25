@@ -1,0 +1,588 @@
+{
+  "meta": {
+    "lastTouchedVersion": "2026.3.8",
+    "lastTouchedAt": "2026-05-23T07:46:33.499Z"
+  },
+  "env": {
+    "vars": {
+      "TAVILY_API_KEY": "<TAVILY_API_KEY>",
+      "OPENROUTER_API_KEY": "<OPENROUTER_API_KEY>",
+      "X-API-KEY": "<X-API-KEY>",
+      "GROQ_API_KEY": "<GROQ_API_KEY>",
+      "KIMI_API_KEY": "<KIMI_API_KEY>",
+      "KIMI_BASE_URL": "<KIMI_BASE_URL>"
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-05-19T18:33:10.196Z",
+    "lastRunVersion": "2026.3.8",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "rm-anthropic": {
+        "baseUrl": "http://127.0.0.1:8787/api/anthropic",
+        "apiKey": "<ROUTER_MAESTRO_KEY>",
+        "api": "anthropic-messages",
+        "models": [
+          {
+            "id": "router-maestro",
+            "name": "Router-Maestro (Auto)",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/claude-opus-4.7",
+            "name": "Claude Opus 4.7",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/claude-opus-4.7-1m",
+            "name": "Claude Opus 4.7 (1M)",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/claude-sonnet-4.6",
+            "name": "Claude Sonnet 4.6",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/claude-haiku-4.5",
+            "name": "Claude Haiku 4.5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/gemini-3.1-pro-preview",
+            "name": "Gemini 3.1 Pro",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/gemini-3-flash-preview",
+            "name": "Gemini 3 Flash",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/gemini-2.5-pro",
+            "name": "Gemini 2.5 Pro",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 1000000,
+            "maxTokens": 32000
+          }
+        ]
+      },
+      "rm-openai": {
+        "baseUrl": "http://127.0.0.1:8787/api/openai/v1",
+        "apiKey": "<ROUTER_MAESTRO_KEY>",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "github-copilot/gpt-5.4",
+            "name": "GPT-5.4",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/gpt-5.4-mini",
+            "name": "GPT-5.4 mini",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 32000
+          },
+          {
+            "id": "github-copilot/gpt-4.1",
+            "name": "GPT-4.1",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 16000
+          },
+          {
+            "id": "github-copilot/gpt-4o",
+            "name": "GPT-4o",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 128000,
+            "maxTokens": 16000
+          }
+        ]
+      },
+      "rm-responses": {
+        "baseUrl": "http://127.0.0.1:8787/api/openai/v1",
+        "apiKey": "<ROUTER_MAESTRO_KEY>",
+        "api": "openai-responses",
+        "models": [
+          {
+            "id": "github-copilot/gpt-5.5",
+            "name": "GPT-5.5 (Responses)",
+            "reasoning": true,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 400000,
+            "maxTokens": 32000
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "rm-responses/github-copilot/gpt-5.5"
+      },
+      "models": {
+        "rm-anthropic/router-maestro": {},
+        "rm-anthropic/github-copilot/claude-opus-4.7": {},
+        "rm-anthropic/github-copilot/claude-opus-4.7-1m": {},
+        "rm-anthropic/github-copilot/claude-sonnet-4.6": {},
+        "rm-anthropic/github-copilot/claude-haiku-4.5": {},
+        "rm-anthropic/github-copilot/gemini-3.1-pro-preview": {},
+        "rm-anthropic/github-copilot/gemini-3-flash-preview": {},
+        "rm-anthropic/github-copilot/gemini-2.5-pro": {},
+        "rm-openai/github-copilot/gpt-5.4": {},
+        "rm-openai/github-copilot/gpt-5.4-mini": {},
+        "rm-openai/github-copilot/gpt-4.1": {},
+        "rm-openai/github-copilot/gpt-4o": {},
+        "rm-responses/github-copilot/gpt-5.5": {}
+      },
+      "workspace": "$HOME/.openclaw/workspace",
+      "memorySearch": {
+        "enabled": true,
+        "sources": [
+          "memory"
+        ],
+        "provider": "ollama",
+        "fallback": "none",
+        "model": "nomic-embed-text",
+        "store": {
+          "driver": "sqlite",
+          "path": "~/.openclaw/memory-search.db"
+        },
+        "sync": {
+          "onSessionStart": true,
+          "onSearch": true,
+          "watch": true
+        }
+      },
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "1h"
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "thinkingDefault": "xhigh",
+      "timeoutSeconds": 6000,
+      "heartbeat": {
+        "every": "30m"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8,
+        "thinking": "xhigh",
+        "runTimeoutSeconds": 300
+      }
+    }
+  },
+  "tools": {
+    "profile": "coding",
+    "web": {
+      "search": {
+        "enabled": false,
+        "provider": "brave",
+        "maxResults": 5,
+        "timeoutSeconds": 20,
+        "gemini": {
+          "apiKey": "<GOOGLE_API_KEY>",
+          "model": "gemini-2.0-flash"
+        }
+      }
+    },
+    "exec": {
+      "security": "full",
+      "ask": "off",
+      "safeBins": [
+        "git",
+        "ls",
+        "cat",
+        "grep",
+        "find",
+        "curl",
+        "openclaw",
+        "codexbar",
+        "python",
+        "brew",
+        "ollama",
+        "launchctl",
+        "lsof",
+        "ps",
+        "mkdir",
+        "cp",
+        "chmod"
+      ],
+      "safeBinProfiles": {
+        "git": {
+          "minPositional": 0,
+          "maxPositional": 6,
+          "allowedValueFlags": [
+            "status",
+            "log",
+            "diff",
+            "show",
+            "add",
+            "commit",
+            "--short",
+            "--oneline",
+            "-m",
+            "-C"
+          ]
+        },
+        "curl": {
+          "minPositional": 1,
+          "maxPositional": 4,
+          "allowedValueFlags": [
+            "-s",
+            "-S",
+            "--max-time",
+            "-I",
+            "--noproxy"
+          ]
+        },
+        "openclaw": {
+          "minPositional": 1,
+          "maxPositional": 3,
+          "allowedValueFlags": [
+            "status",
+            "gateway"
+          ]
+        },
+        "codexbar": {
+          "minPositional": 1,
+          "maxPositional": 6,
+          "allowedValueFlags": [
+            "cost",
+            "--provider",
+            "--format",
+            "json",
+            "codex",
+            "claude"
+          ]
+        },
+        "python": {
+          "minPositional": 1,
+          "maxPositional": 8
+        },
+        "brew": {
+          "minPositional": 1,
+          "maxPositional": 4,
+          "allowedValueFlags": [
+            "install",
+            "list",
+            "info",
+            "ollama"
+          ]
+        },
+        "ollama": {
+          "minPositional": 1,
+          "maxPositional": 6,
+          "allowedValueFlags": [
+            "serve",
+            "list",
+            "pull",
+            "run",
+            "nomic-embed-text",
+            "--version"
+          ]
+        },
+        "launchctl": {
+          "minPositional": 1,
+          "maxPositional": 8,
+          "allowedValueFlags": [
+            "bootstrap",
+            "bootout",
+            "enable",
+            "kickstart",
+            "gui"
+          ]
+        },
+        "lsof": {
+          "minPositional": 1,
+          "maxPositional": 6,
+          "allowedValueFlags": [
+            "-nP",
+            "-iTCP",
+            "-sTCP:LISTEN",
+            "-t"
+          ]
+        },
+        "ps": {
+          "minPositional": 1,
+          "maxPositional": 6,
+          "allowedValueFlags": [
+            "-p",
+            "-o",
+            "command="
+          ]
+        },
+        "mkdir": {
+          "minPositional": 1,
+          "maxPositional": 6,
+          "allowedValueFlags": [
+            "-p"
+          ]
+        },
+        "cp": {
+          "minPositional": 2,
+          "maxPositional": 6,
+          "allowedValueFlags": []
+        },
+        "chmod": {
+          "minPositional": 2,
+          "maxPositional": 4,
+          "allowedValueFlags": [
+            "+x"
+          ]
+        },
+        "cat": {},
+        "find": {},
+        "grep": {},
+        "ls": {}
+      }
+    }
+  },
+  "messages": {
+    "groupChat": {
+      "historyLimit": 50
+    },
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "configWrites": true,
+      "token": "<DISCORD_BOT_TOKEN>",
+      "proxy": "http://127.0.0.1:6478",
+      "groupPolicy": "allowlist",
+      "historyLimit": 50,
+      "streaming": "off",
+      "dmPolicy": "pairing",
+      "allowFrom": [
+        "<DISCORD_OWNER_USER_ID>"
+      ],
+      "dm": {
+        "enabled": true
+      },
+      "guilds": {
+        "<DISCORD_GUILD_ID>": {
+          "channels": {
+            "<DISCORD_CHANNEL_ID>": {
+              "allow": true,
+              "requireMention": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "<OPENCLAW_GATEWAY_TOKEN>"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send"
+      ]
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    },
+    "entries": {
+      "nano-banana-pro": {
+        "apiKey": "<GOOGLE_API_KEY>"
+      },
+      "gemini": {
+        "enabled": true,
+        "apiKey": ""
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "discord": {
+        "enabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+.env
+.env.local
+secrets/
+*.bak
+*.bak.*
+.DS_Store
+node_modules/
+__pycache__/
